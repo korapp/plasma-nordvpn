@@ -43,11 +43,7 @@ PlasmoidItem {
 
     NordVPN {
         id: nordvpn
-        onError: (message) => {
-            if (plasmoid.configuration.showNotifications) {
-                createNotification(message)
-            }
-        }
+        onError: e => createNotification(e)
     }
 
     Component.onCompleted: {
@@ -105,8 +101,8 @@ PlasmoidItem {
         }
     }
 
-    function createNotification(text) {        
-        notificationComponent.createObject(root, { text })?.sendEvent()
+    function createNotification(text) {
+        plasmoid.configuration.showNotifications && notificationComponent.createObject(root, { text })?.sendEvent()
     }
 
     function getTooltipText() {
@@ -130,7 +126,7 @@ PlasmoidItem {
     }
 
     function deleteFavorite(index) {
-        favoriteConnections.splice(index, 1)        
+        favoriteConnections.splice(index, 1)
         saveFavorites(favoriteConnections)
     }
 
