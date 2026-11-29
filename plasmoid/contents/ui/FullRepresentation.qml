@@ -10,7 +10,7 @@ import org.kde.kirigami as Kirigami
 
 import "../code/globals.js" as Globals
 
-PlasmaComponents3.Page {   
+PlasmaComponents3.Page {
     property ListModel favorites: ListModel {}
     property alias servers: nordVpnModel.servers
     property alias allGroups: nordVpnModel.allGroups
@@ -21,7 +21,7 @@ PlasmaComponents3.Page {
         id: nordVpnModel
         source: nordvpn
     }
-    
+
     onLoadModelChanged: {
         if (loadModel) {
             loadFavorites()
@@ -102,7 +102,15 @@ PlasmaComponents3.Page {
                 highlightMoveDuration: 0
                 highlightResizeDuration: 0
                 delegate: ConnectionItem {
-                    width: serverList.width
+                    width: ListView.view.width
+                    ContextMenu.menu: PlasmaComponents3.Menu {
+                        PlasmaComponents3.MenuItem {
+                            text: kickerI18n("Add to Favorites")
+                            enabled: model.pinable
+                            icon.name: Globals.Icons.pin
+                            onClicked: addFavorite(getConnection())
+                        }
+                    }
                 }
                 clip: true
                 keyNavigationEnabled: true
@@ -141,7 +149,7 @@ PlasmaComponents3.Page {
                 boundsBehavior: Flickable.StopAtBounds
                 model: favorites
                 delegate: FavoriteItem {
-                    contextMenu: PlasmaComponents3.Menu {
+                    ContextMenu.menu: PlasmaComponents3.Menu {
                         PlasmaComponents3.MenuItem {
                             text: kickerI18n("Remove from Favorites")
                             icon.name: Globals.Icons.unpin
