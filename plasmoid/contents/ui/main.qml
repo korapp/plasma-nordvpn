@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
@@ -54,7 +53,7 @@ PlasmoidItem {
         const favActions = favoriteConnections.map(f => createPlasmaAction({
             text: Object.values(f).filter(Boolean).join(" > "),
             icon: getFavoriteIcon(f),
-            onTriggered: nordvpn.connect.bind(f)
+            onTriggered: () => nordvpn.connect(f)
         }))
         Plasmoid.contextualActions = [...staticContextualActions, ...favActions]
     }
