@@ -7,7 +7,6 @@ import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
 
 PlasmaComponents3.ToolButton {
-    property var contextMenu
     property bool busy: false
     enabled: !busy
     action: Action {
@@ -17,7 +16,7 @@ PlasmaComponents3.ToolButton {
                 .finally(() => busy = false)
         }
     }
-    
+
     contentItem: RowLayout {
         Kirigami.Icon {
             source: resolveIcon(model.icon)
@@ -36,14 +35,14 @@ PlasmaComponents3.ToolButton {
                     right: parent.right
                 }
             }
-            
+
             PlasmaComponents3.BusyIndicator {
                 running: true
                 visible: busy
                 anchors.centerIn: parent
             }
         }
-        
+
         Column {
             PlasmaComponents3.Label {
                 text: model.title
@@ -53,12 +52,5 @@ PlasmaComponents3.ToolButton {
                 font.pointSize: Kirigami.Theme.smallFont
             }
         }
-    }
-
-    MouseArea {
-        width: parent.width
-        height: parent.height
-        acceptedButtons: Qt.RightButton
-        onPressed: mouse => contextMenu?.popup(mouse.x, mouse.y)
     }
 }

@@ -27,23 +27,6 @@ PlasmaExtras.ExpandableListItem {
         property: "index"
         target: connectionItem
     }
-    
-    PlasmaComponents.Menu {
-        id: contextMenu
-        PlasmaComponents.MenuItem {
-            text: kickerI18n("Add to Favorites")
-            enabled: model.pinable
-            icon.name: Globals.Icons.pin
-            onClicked: addFavorite(getConnection())
-        }
-    }
-
-    MouseArea {
-        width: parent.width
-        height: parent.height
-        acceptedButtons: Qt.RightButton
-        onPressed: mouse => contextMenu?.popup(mouse.x, mouse.y)
-    }
 
     Component {
         id: detailsComponent
@@ -73,7 +56,7 @@ PlasmaExtras.ExpandableListItem {
                 enabled: false
                 visible: serverGroupSelector.visible
             }
-            
+
             PlasmaComponents.ComboBox {
                 id: serverGroupSelector
                 model: connectionItemModel.connectionObject?.country ? functionalGroups : allGroups

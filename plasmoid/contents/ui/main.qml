@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
@@ -43,11 +42,7 @@ PlasmoidItem {
 
     NordVPN {
         id: nordvpn
-        onError: (message) => {
-            if (plasmoid.configuration.showNotifications) {
-                createNotification(message)
-            }
-        }
+        onError: e => createNotification(e)
     }
 
     Component.onCompleted: {
@@ -58,7 +53,7 @@ PlasmoidItem {
         const favActions = favoriteConnections.map(f => createPlasmaAction({
             text: Object.values(f).filter(Boolean).join(" > "),
             icon: getFavoriteIcon(f),
-            onTriggered: nordvpn.connect.bind(f)
+            onTriggered: () => nordvpn.connect(f)
         }))
         Plasmoid.contextualActions = [...staticContextualActions, ...favActions]
     }
@@ -105,8 +100,8 @@ PlasmoidItem {
         }
     }
 
-    function createNotification(text) {        
-        notificationComponent.createObject(root, { text })?.sendEvent()
+    function createNotification(text) {
+        plasmoid.configuration.showNotifications && notificationComponent.createObject(root, { text })?.sendEvent()
     }
 
     function getTooltipText() {
@@ -130,7 +125,7 @@ PlasmoidItem {
     }
 
     function deleteFavorite(index) {
-        favoriteConnections.splice(index, 1)        
+        favoriteConnections.splice(index, 1)
         saveFavorites(favoriteConnections)
     }
 
